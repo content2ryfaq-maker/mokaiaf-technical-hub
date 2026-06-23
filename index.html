@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر مكيف | الدليل الهندسي المتكامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0;
+        }
+        
+        body { 
+            background-color: #090d16; 
+            color: #f1f5f9; 
+            font-family: 'Cairo', sans-serif; 
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hub-title-zone {
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 50px;
+        }
+
+        .hub-title-zone h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hub-title-zone p {
+            color: #64748b;
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* شبكة التحكم المتنوعة الأشكال والألوان */
+        .custom-matrix {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* التصميم الأساسي المشترك للكتل */
+        .matrix-block {
+            display: flex;
+            align-items: center;
+            padding: 30px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .matrix-block:hover {
+            transform: scale(1.015) translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* مساحة الأيقونة */
+        .block-icon-holder {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .matrix-block:hover .block-icon-holder {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .block-icon-holder svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* مساحة النصوص */
+        .block-text-holder {
+            margin-right: 25px;
+            flex-grow: 1;
+        }
+
+        .block-text-holder h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .block-text-holder p {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* سهم الانتقال الجانبي */
+        .block-arrow {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.3;
+            margin-left: 10px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .matrix-block:hover .block-arrow {
+            opacity: 1;
+            transform: translateX(-5px);
+        }
+
+        /* ------------------------------------------------------------- */
+        /* التنوع اللوني والشكلي المستقل لكل خدمة */
+        /* ------------------------------------------------------------- */
+
+        /* الخدمة 1: طابع أزرق سيبراني نيون */
+        .block-vrf {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.07) 0%, rgba(9, 13, 22, 0.5) 100%);
+            border-right: 4px solid #0ea5e9;
+        }
+        .block-vrf:hover { background: rgba(14, 165, 233, 0.12); }
+        .block-vrf .block-icon-holder { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
+        .block-vrf:hover .block-text-holder h2 { color: #0ea5e9; }
+
+        /* الخدمة 2: طابع أخضر زمردي */
+        .block-cleaning {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, rgba(9, 13, 22, 0.5) 100%);
+            border-right: 4px solid #10b981;
+        }
+        .block-cleaning:hover { background: rgba(16, 185, 129, 0.12); }
+        .block-cleaning .block-icon-holder { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .block-cleaning:hover .block-text-holder h2 { color: #10b981; }
+
+        /* الخدمة 3: طابع بنفسجي ملكي */
+        .block-central {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.07) 0%, rgba(9, 13, 22, 0.5) 100%);
+            border-right: 4px solid #6366f1;
+        }
+        .block-central:hover { background: rgba(99, 102, 241, 0.12); }
+        .block-central .block-icon-holder { background: rgba(99, 102, 241, 0.15); color: #6366f1; }
+        .block-central:hover .block-text-holder h2 { color: #6366f1; }
+
+        /* الخدمة 4: طابع برتقالي ناري */
+        .block-maintenance {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.07) 0%, rgba(9, 13, 22, 0.5) 100%);
+            border-right: 4px solid #f59e0b;
+        }
+        .block-maintenance:hover { background: rgba(245, 158, 11, 0.12); }
+        .block-maintenance .block-icon-holder { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .block-maintenance:hover .block-text-holder h2 { color: #f59e0b; }
+
+        /* الخدمة 5: طابع وردي أكوا */
+        .block-hidden {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.07) 0%, rgba(9, 13, 22, 0.5) 100%);
+            border-right: 4px solid #ec4899;
+        }
+        .block-hidden:hover { background: rgba(236, 72, 153, 0.12); }
+        .block-hidden .block-icon-holder { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        .block-hidden:hover .block-text-holder h2 { color: #ec4899; }
+
+        /* الزر التوجيهي الرئيسي */
+        .platform-trigger {
+            display: inline-block;
+            background: #ffffff;
+            color: #090d16;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        .platform-trigger:hover {
+            background: #0ea5e9;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.3);
+        }
+
+        /* التوافق مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            body { padding: 30px 15px; }
+            .hub-title-zone h1 { font-size: 2rem; }
+            .matrix-block { flex-direction: column; text-align: center; padding: 25px; }
+            .block-text-holder { margin-right: 0; margin-top: 15px; }
+            .block-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hub-title-zone">
+        <h1>متجر مكيف</h1>
+        <p>مجموعة الخدمات الاحترافية المتكاملة لخطوط تكييف الهواء والتبريد المركزي بأعلى دقة تشغيلية بالمملكة.</p>
+    </div>
+
+    <div class="custom-matrix">
+        
+        <a class="matrix-block block-vrf" href="https://mokaiaf.com/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%aa%d8%b1%d9%83%d9%8a%d8%a8-%d9%85%d9%83%d9%8a%d9%81%d8%a7%d8%aa-vrf-%d9%88%d8%aa%d8%b1%d9%83%d9%8a%d8%a8-%d9%85%d9%83%d9%8a%d9%81%d8%a7%d8%aa-vrv/" target="_blank">
+            <div class="block-icon-holder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div class="block-text-holder">
+                <h2>تركيب مكيف vrf</h2>
+                <p>تخطيط وتوريد أنظمة الحجم المتغير المتطورة للتحكم الفردي والمستقل في غرف الفلل والمباني الضخمة بكفاءة طاقة استثنائية.</p>
+            </div>
+            <div class="block-arrow">←</div>
+        </a>
+
+        <a class="matrix-block block-cleaning" href="https://mokaiaf.com/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%aa%d9%86%d8%b8%d9%8a%d9%81-%d9%85%d9%83%d9%8a%d9%81%d8%a7%d8%aa/" target="_blank">
+            <div class="block-icon-holder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-13-7-13S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+            </div>
+            <div class="block-text-holder">
+                <h2>شركة تنظيف مكيفات بالرياض</h2>
+                <p>إزالة الشوائب والرواسب من الفلاتر والمبخرات بالرياض باستخدام أنظمة ضغط مائي دقيقة لضمان تدفق هواء صحي ونقي بالكامل.</p>
+            </div>
+            <div class="block-arrow">←</div>
+        </a>
+
+        <a class="matrix-block block-central" href="https://mokaiaf.com/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/central-ac-installation/" target="_blank">
+            <div class="block-icon-holder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="block-text-holder">
+                <h2>تركيب تكييف مركزي</h2>
+                <p>حسابات الأحمال الحرارية الدقيقة وتصنيع الدكت وتجهيز الوحدات الكبرى للقصور والمشاريع التجارية بإشراف هندسي صارم.</p>
+            </div>
+            <div class="block-arrow">←</div>
+        </a>
+
+        <a class="matrix-block block-maintenance" href="https://mokaiaf.com/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%b5%d9%8a%d8%a7%d9%86%d8%a9-%d9%85%d9%83%d9%8a%d9%81%d8%a7%d8%aa/" target="_blank">
+            <div class="block-icon-holder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="block-text-holder">
+                <h2>شركات صيانة المكيفات</h2>
+                <p>إصلاح الأعطال الطارئة وفحص الكومبريسورات وإعادة شحن الفريون ومعالجة مشاكل اللوحات الرقمية بكفاءة عالية.</p>
+            </div>
+            <div class="block-arrow">←</div>
+        </a>
+
+        <a class="matrix-block block-hidden" href="https://mokaiaf.com/%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%aa%d8%b1%d9%83%d9%8a%d8%a8-%d9%85%d9%83%d9%8a%d9%81-%d9%85%d8%ae%d9%81%d9%8a/" target="_blank">
+            <div class="block-icon-holder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="3" x2="21" y2="21"/><path d="M10.58 10.58a5 5 0 0 0 6.84 6.84M21 12a10 10 0 0 1-13.71 9.24M3 12a10 10 0 0 1 15-8.56"/></svg>
+            </div>
+            <div class="block-text-holder">
+                <h2>تركيب مكيف مخفي</h2>
+                <p>دمج جودة التبريد الفائقة للأجهزة الصامتة (الكونسيلد) مع حماية المظهر الديكوري وأناقة الجبس المعلق بالمساحة.</p>
+            </div>
+            <div class="block-arrow">←</div>
+        </a>
+
+    </div>
+
+    <a href="https://mokaiaf.com/" class="platform-trigger" target="_blank"> متجر مكيف الرئيسي</a>
+
+</body>
+</html>
